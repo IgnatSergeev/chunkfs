@@ -1,8 +1,8 @@
 use chunkfs::bench::{CDCFixture, Dataset};
 use chunkfs::chunkers::seq::OperationMode;
 use chunkfs::chunkers::{
-    seq, FSChunker, FastChunker, LeapChunker, RabinChunker, SeqChunker, SizeParams, SuperChunker,
-    UltraChunker,
+    seq, FSChunker, FastChunker, GearChunker, LeapChunker, RabinChunker, SeqChunker, SizeParams,
+    SuperChunker, UltraChunker,
 };
 use chunkfs::hashers::{Sha256Hasher, SimpleHasher};
 use chunkfs::{ChunkHash, ChunkerRef, DataContainer, Hasher, IterableDatabase, KB};
@@ -38,6 +38,7 @@ enum CliChunker {
     Leap,
     FixedSize,
     Fast,
+    Gear,
 }
 
 fn get_chunker(args: &CliArgs) -> ChunkerRef {
@@ -60,6 +61,7 @@ fn get_chunker(args: &CliArgs) -> ChunkerRef {
         CliChunker::Leap => LeapChunker::new(params).into(),
         CliChunker::FixedSize => FSChunker::new(params.min).into(),
         CliChunker::Fast => FastChunker::new(params).into(),
+        CliChunker::Gear => GearChunker::new(params).into(),
     }
 }
 

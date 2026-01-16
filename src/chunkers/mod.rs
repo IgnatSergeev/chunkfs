@@ -2,6 +2,7 @@ pub use cdc_chunkers::SizeParams;
 
 pub use fast::FastChunker;
 pub use fixed_size::FSChunker;
+pub use gear::GearChunker;
 pub use leap::LeapChunker;
 pub use rabin::RabinChunker;
 pub use seq::SeqChunker;
@@ -10,6 +11,7 @@ pub use ultra::UltraChunker;
 
 mod fast;
 mod fixed_size;
+mod gear;
 mod leap;
 mod rabin;
 pub mod seq;
